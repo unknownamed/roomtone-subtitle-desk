@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142621"><title>Roomtone · Subtitle timing desk</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true">▥</span> Roomtone</a><span class="kind">Subtitle timing desk</span><span class="local"><i></i> On-device</span></header>
+<main>
+<div class="top"><div><span class="kicker">EDIT SUITE / CAPTIONS</span><h1>Room for the words.</h1><p>Stretch a rushed subtitle into nearby silence while keeping its original speech and respecting shot cuts.</p></div><div class="actions"><button id="import">Open SRT</button><button id="download" class="primary">Export SRT ↓</button><input id="file" type="file" accept=".srt,text/plain" hidden></div></div>
+<section class="desk" aria-labelledby="timeline-title"><div class="deskhead"><div><span class="kicker">TIMING MONITOR</span><h2 id="timeline-title">Reel timeline</h2></div><span class="reel" id="reel"></span></div>
+<div class="timeline" id="timeline"></div><div class="foot"><span><i class="sw old"></i>Original <i class="sw new"></i>Retimed <i class="cutkey"></i>Shot cut</span><span id="window"></span></div></section>
+<div class="work"><section class="cues"><div class="sectitle"><div><span class="kicker">CAPTION LIST</span><h2>Cue review</h2></div><div id="stats" role="status"></div></div><div class="cuehead"><span>CUE / SPEECH</span><span>READING SPEED</span></div><div id="list"></div></section>
+<aside><span class="kicker">EDITOR CONTROLS</span><h2>Timing limits</h2><label for="speed">Reading target <output id="goal"></output></label><input type="range" min="8" max="28" value="17" id="speed">
+<label for="pad">Maximum extension per side <output id="room"></output></label><input type="range" min="0" max="2000" step="100" value="1200" id="pad">
+<label for="cuts">Shot cuts <small>seconds</small></label><input id="cuts" value="5.4, 10.8" type="text" spellcheck="false"><p class="hint">Separate cuts with commas. Add an end cut to set the reel’s final frame.</p><p id="err" role="alert"></p>
+<details><summary>How Roomtone allocates time</summary><p>First, cues share a common fraction of their requested extension. Spare time then goes to earlier cues. Cues never overlap or shrink. The original speech remains covered. A cut already inside a source cue stays inside it.</p><p>Reading speed counts visible graphemes, including spaces, per second. The target is an editing preference.</p></details>
+<button class="sample" id="reset">Restore sample reel</button></aside></div></main>
+<footer>Roomtone <span>Local subtitle editor · SRT in / SRT out</span></footer>
+<script type="module" src="app.mjs"></script></body></html>
